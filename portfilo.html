@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ganga Venkatesh - Software Engineer Portfolio</title>
+<style>
+  /* Reset */
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    background-color: #f0f4f8;
+    color: #333;
+    scroll-behavior: smooth;
+  }
+  a {
+    color: #1e90ff;
+    text-decoration: none;
+  }
+  a:hover, a:focus {
+    text-decoration: underline;
+  }
+
+  /* Container and layout */
+  .container {
+    max-width: 1000px;
+    margin: 2rem auto 3rem auto;
+    background: #fff;
+    padding: 2rem 3rem;
+    border-radius: 10px;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+  }
+  header {
+    text-align: center;
+    border-bottom: 2px solid #1e90ff;
+    padding-bottom: 1rem;
+    margin-bottom: 2rem;
+  }
+  header h1 {
+    font-size: 2.8rem;
+    margin-bottom: 0.3rem;
+    color: #111;
+  }
+  header h2 {
+    margin-top: 0;
+    font-weight: 300;
+    font-size: 1.4rem;
+    color: #555;
+  }
+  nav {
+    background: #1e90ff;
+    padding: 0.5rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  nav ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    margin: 0; padding: 0;
+  }
+  nav ul li {
+    margin: 0 1.3rem;
+  }
+  nav ul li a {
+    color: white;
+    font-weight: 600;
+    padding: 0.5rem 0.25rem;
+    display: inline-block;
+    font-size: 1.1rem;
+  }
+  nav ul li a:hover, nav ul li a:focus {
+    border-bottom: 2px solid #ffdd57;
+    color: #ffdd57;
+  }
+
+  section {
+    margin-bottom: 3rem;
+  }
+  section h3 {
+    color: #1e90ff;
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    border-bottom: 3px solid #1e90ff;
+    padding-bottom: 0.3rem;
+    width: fit-content;
+  }
+
+  /* About */
+  .about p {
+    font-size: 1.1rem;
+    max-width: 720px;
+    margin: 0 auto;
+    color: #444;
+  }
+
+  /* Skills */
+  .skills-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 0.8rem;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .skill-category {
+    background: #f7faff;
+    border-radius: 6px;
+    padding: 1rem 1.2rem;
+    box-shadow: inset 0 0 6px #cce0ff;
+  }
+  .skill-category h4 {
+    font-size: 1.2rem;
+    margin-bottom: 0.6rem;
+    color: #0a66c2;
+  }
+  .skill-category ul {
+    list-style: inside disc;
+    color: #333;
+  }
+
+  /* Projects */
+  .project {
+    margin-bottom: 1.6rem;
+  }
+  .project-title {
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: #004080;
+  }
+  .project-desc {
+    margin-top: 0.3rem;
+    color: #555;
+    max-width: 720px;
+  }
+  .project-links a {
+    font-size: 0.95rem;
+    margin-right: 1rem;
+    color: #1e90ff;
+  }
+  .project-links a:hover {
+    text-decoration: underline;
+  }
+
+  /* Education and Experience lists */
+  .edu-exp-list {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .edu-exp-item {
+    margin-bottom: 1rem;
+  }
+  .edu-exp-item strong {
+    color: #004080;
+  }
+  .edu-exp-item span {
+    color: #666;
+    font-style: italic;
+    font-size: 0.95rem;
+  }
+  .edu-exp-item p {
+    margin-top: 0.3rem;
+    color: #444;
+  }
+
+  /* Contact */
+  .contact-info {
+    max-width: 720px;
+    margin: 0 auto 2rem auto;
+    font-size: 1.1rem;
+    color: #222;
+  }
+  .contact-info p {
+    margin: 0.5rem 0;
+  }
+
+  /* Contact form */
+  form {
+    max-width: 720px;
+    margin: 0 auto;
+    background: #f7faff;
+    border-radius: 12px;
+    padding: 1.6rem 2rem;
+    box-shadow: inset 0 0 7px #b0d3ff;
+  }
+  form label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-weight: 600;
+    color: #004080;
+  }
+  form input[type="text"],
+  form input[type="email"],
+  form textarea {
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    margin-bottom: 1rem;
+    border: 1.8px solid #a3c0ff;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-family: inherit;
+    resize: vertical;
+  }
+  form textarea {
+    min-height: 100px;
+  }
+  form button {
+    background-color: #1e90ff;
+    color: white;
+    border: none;
+    padding: 0.8rem 1.8rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  form button:hover, form button:focus {
+    background-color: #0c6cd7;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 1.5rem 1rem;
+    font-size: 0.9rem;
+    color: #666;
+    background: #f4f6f8;
+    border-top: 1px solid #ddd;
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .container {
+      padding: 1.5rem 1rem;
+      margin: 1rem;
+    }
+    nav ul {
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    nav ul li {
+      margin: 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<nav aria-label="Primary navigation">
+  <ul>
+    <li><a href="#about" tabindex="1">About</a></li>
+    <li><a href="#skills" tabindex="2">Skills</a></li>
+    <li><a href="#projects" tabindex="3">Projects</a></li>
+    <li><a href="#experience" tabindex="4">Experience</a></li>
+    <li><a href="#education" tabindex="5">Education</a></li>
+    <li><a href="#contact" tabindex="6">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="container" role="main">
+
+  <header>
+    <h1>Ganga Venkatesh</h1>
+    <h2>Software Engineer</h2>
+  </header>
+
+  <section id="about" class="about" tabindex="0">
+    <h3>About Me</h3>
+    <p>I am a dedicated and adaptable individual with skills in Python programming and full-stack web development using the MERN stack. Through internships and practical projects, I have gained hands-on experience in building and implementing solutions while strengthening my problem-solving and time management abilities. I am an effective communicator, able to work well in teams, and consistently seek opportunities to learn and grow.</p>
+  </section>
+
+  <section id="skills" tabindex="0">
+    <h3>Skills</h3>
+    <div class="skills-list" role="list">
+      <div class="skill-category" role="listitem">
+        <h4>Programming Languages</h4>
+        <ul>
+          <li>C</li>
+          <li>C++</li>
+          <li>Java</li>
+          <li>Python</li>
+          <li>PHP</li>
+          <li>SQL</li>
+        </ul>
+      </div>
+      <div class="skill-category" role="listitem">
+        <h4>Web Development</h4>
+        <ul>
+          <li>HTML5, CSS3, JavaScript</li>
+          <li>React.js (MERN Stack)</li>
+          <li>Node.js, Express.js</li>
+        </ul>
+      </div>
+      <div class="skill-category" role="listitem">
+        <h4>Databases & Tools</h4>
+        <ul>
+          <li>MongoDB, DBMS</li>
+          <li>Git & GitHub</li>
+          <li>Operating Systems Fundamentals</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" tabindex="0">
+    <h3>Projects</h3>
+    <div class="project">
+      <div class="project-title">Portfolio Website</div>
+      <div class="project-desc">A responsive, single-page portfolio website showcasing my skills and projects, built with HTML, CSS, and vanilla JavaScript.</div>
+      <div class="project-links">
+        <a href="#" aria-label="Portfolio website project demo link">Demo</a>
+        <a href="#" aria-label="Portfolio website source code on GitHub">Code</a>
+      </div>
+    </div>
+    <div class="project">
+      <div class="project-title">MERN Blog Application</div>
+      <div class="project-desc">Developed a full-stack blog platform using MongoDB, Express, React, and Node.js. Features include user authentication, CRUD operations, and responsive design.</div>
+      <div class="project-links">
+        <a href="#" aria-label="Blog application demo link">Demo</a>
+        <a href="#" aria-label="Blog application source code on GitHub">Code</a>
+      </div>
+    </div>
+    <div class="project">
+      <div class="project-title">Python Automation Scripts</div>
+      <div class="project-desc">Various Python scripts to automate repetitive tasks, including file handling, web scraping, and data manipulation.</div>
+      <div class="project-links">
+        <a href="#" aria-label="Python scripts demo or repo link">Repo</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" tabindex="0">
+    <h3>Experience</h3>
+    <div class="edu-exp-list">
+      <div class="edu-exp-item">
+        <strong>MERN Fullstack Intern</strong> - ADOCH Network <br />
+        <span>June 2024 - August 2024</span>
+        <p>Worked on real-time web projects using MERN technologies, enhancing front-end functionality, fixing bugs, and collaborating with the backend team.</p>
+      </div>
+      <div class="edu-exp-item">
+        <strong>Python Basics Intern</strong> - Infosys <br />
+        <span>February 2024 - March 2024</span>
+        <p>Completed hands-on training on Python fundamentals, data structures, and scripting through practical assignments.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="education" tabindex="0">
+    <h3>Education</h3>
+    <div class="edu-exp-list">
+      <div class="edu-exp-item">
+        <strong>Bachelor of Computer Applications (BCA)</strong> - Aditya Degree College <br />
+        <span>Expected 2026</span>
+        <p>Focus on software development, database management, and web technologies.</p>
+      </div>
+      <div class="edu-exp-item">
+        <strong>Intermediate MPC</strong> - MG Junior College, Lakkavaram <br />
+        <span>Completed 2023</span>
+        <p>Mathematics, Physics, and Chemistry stream with a strong foundation in logical and analytical skills.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" tabindex="0">
+    <h3>Contact Me</h3>
+    <div class="contact-info">
+      <p>Email: <a href="mailto:gangavenkatesh091@gmail.com">gangavenkatesh091@gmail.com</a></p>
+      <p>Phone: <a href="tel:+1234567899">1234567899</a></p>
+    </div>
+
+    <form id="contact-form" aria-label="Contact form">
+      <label for="name">Name:</label>
+      <input type="text" id="name" name="name" required placeholder="Your full name" />
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" required placeholder="Your email address" />
+
+      <label for="message">Message:</label>
+      <textarea id="message" name="message" required placeholder="Your message here"></textarea>
+
+      <button type="submit" aria-label="Send message">Send Message</button>
+    </form>
+  </section>
+</div>
+
+<footer>
+  &copy; <span id="year"></span> Ganga Venkatesh. All rights reserved.
+</footer>
+
+<script>
+  // Set copyright year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Contact form functionality (demo)
+  const form = document.getElementById('contact-form');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = form.name.value.trim();
+    const email = form.email.value.trim();
+    const message = form.message.value.trim();
+    if (name && email && message) {
+      alert(`Thank you, ${name}! Your message has been received. I will respond to ${email} shortly.`);
+      form.reset();
+    } else {
+      alert('Please fill in all fields.');
+    }
+  });
+</script>
+
+</body>
+</html>
